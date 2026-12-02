@@ -2,22 +2,18 @@ class Solution {
     public int longestCommonSubsequence(String text1, String text2) {
         int m = text1.length();
         int n = text2.length();
-        int dp[][] = new int[m][n];
-        for (int[] row : dp)
-            Arrays.fill(row, -1);
-        return fun(text1, text2, dp, m - 1, n - 1);
+        int dp[][] = new int[m+1][n+1];
+        
+        for (int i = 1; i <=m; i++) {
+            for (int j = 1; j <=n; j++) {
+                if (text1.charAt(i-1) == text2.charAt(j-1))
+                     dp[i][j] = 1 + dp[i - 1][ j - 1];
+                else
+                    dp[i][j] = Math.max(dp[i][ j - 1], dp[i - 1][j]);
+            }
+        }
+        return dp[m][n];
 
     }
 
-    public int fun(String text1, String text2, int[][] dp, int i, int j) {
-        if (i < 0 || j < 0)
-            return 0;
-
-        if (dp[i][j] != -1)
-            return dp[i][j];
-        if (text1.charAt(i) == text2.charAt(j))
-            return dp[i][j] = 1 + fun(text1, text2, dp, i - 1, j - 1);
-        return dp[i][j] = Math.max(fun(text1, text2, dp, i, j - 1), fun(text1, text2, dp, i - 1, j));
-
-    }
 }
