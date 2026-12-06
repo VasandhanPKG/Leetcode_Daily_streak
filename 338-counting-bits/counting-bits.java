@@ -1,23 +1,10 @@
 class Solution {
     public int[] countBits(int n) {
-        int[] res=new int[n+1];
-        for(int i=0;i<=n;i++)
-        {
-            res[i]=no_of_setbits(i);
+        int[] ans = new int[n+1];
+        ans[0] = 0;
+        for(int i =1;i<=n;i++){
+            ans[i] = ans[i/2]+(i%2);
         }
-        return res;
-    }
-    public int no_of_setbits(int num)
-    {
-        int count=0;
-        while(num!=0)
-        {
-            num=num&(num-1);
-            count++;
-        }
-
-
-        return count;
-
+        return ans;
     }
 }
